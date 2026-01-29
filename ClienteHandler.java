@@ -39,7 +39,7 @@ public class ClienteHandler implements Runnable{
             try {
                 mensajeDesdeCliente = bufferedReader.readLine();
                 if (mensajeDesdeCliente == null) {
-                    cerrarComunicacion();
+                    cerrarComunicacion(socket, bufferedWriter, bufferedReader);
                     break;
                 }
                 mandarMensaje(mensajeDesdeCliente);
