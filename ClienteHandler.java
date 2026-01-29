@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class ClienteHandler implements Runnable{
 
     private Socket socket;
-    private ArrayList<ClienteHandler> clientHandlers = new ArrayList<>();
+    private static ArrayList<ClienteHandler> clienteHandlers = new ArrayList<>();
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String nombreCliente;
@@ -17,7 +17,8 @@ public class ClienteHandler implements Runnable{
                     new InputStreamReader(socket.getInputStream()));
             this.bufferedWriter = new BufferedWriter(
                     new OutputStreamWriter(socket.getOutputStream()));
-            clientHandlers.add(this);
+            this.nombreCliente = bufferedReader.readLine();
+            clienteHandlers.add(this);
             mandarMensaje("SERVER: Se ha unido el cliente " + nombreCliente);
         } catch (IOException e){
             e.printStackTrace();
@@ -27,7 +28,7 @@ public class ClienteHandler implements Runnable{
     }
 
     public void quitarClienteHandler(){
-        clientHandlers.remove(this);
+        clienteHandlers.remove(this);
         mandarMensaje("SERVER: Se ha ido el cliente " + nombreCliente);
     }
 
@@ -37,6 +38,10 @@ public class ClienteHandler implements Runnable{
         while (socket.isConnected()){
             try {
                 mensajeDesdeCliente = bufferedReader.readLine();
+                if (mensajeDesdeCliente == null) {
+                    cerrarComunicacion();
+                    break;
+                }
                 mandarMensaje(mensajeDesdeCliente);
             }catch (IOException e){
                 e.printStackTrace();
@@ -47,7 +52,7 @@ public class ClienteHandler implements Runnable{
     }
 
     public void mandarMensaje(String mensaje){
-        for (ClienteHandler clienteHandler : clientHandlers){
+        for (ClienteHandler clienteHandler : clienteHandlers){
             try{
                 clienteHandler.bufferedWriter.write(mensaje);
                 clienteHandler.bufferedWriter.newLine();
