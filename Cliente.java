@@ -81,7 +81,7 @@ public class Cliente {
         System.out.println("Introduce tu nombre");
         String nombreCliente = scanner.next();
 
-        Socket socket = new Socket("localhost", 6969);
+        Socket socket = new Socket("localhost", 5000);
         Cliente cliente = new Cliente(socket,nombreCliente);
         cliente.escucharMensaje();
         cliente.enviarMensaje();
